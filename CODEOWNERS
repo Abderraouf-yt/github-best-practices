@@ -1,0 +1,6 @@
+# This file dictates who needs to review changes to specific paths.
+# Based on the pr-code-review.md best practices.
+
+* @toumi
+/rules/security-practices.md @toumi
+SECURITY.md @toumi

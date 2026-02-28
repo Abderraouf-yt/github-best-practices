@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docstates
+
+# Secrets and Local Config
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Agent local state
+.gemini/
+.cursor/
+.windsurf/
+skills-lock.json
+mcp_config.json

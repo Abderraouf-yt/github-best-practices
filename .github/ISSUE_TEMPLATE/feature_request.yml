@@ -1,0 +1,22 @@
+name: Feature Request
+description: Suggest an idea or new best practice for the skill
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for suggesting a new best practice!"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the recommended practice or rule.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Source
+      description: Provide a link to the official GitHub documentation supporting this practice.
+    validations:
+      required: false

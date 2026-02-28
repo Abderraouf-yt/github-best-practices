@@ -1,0 +1,27 @@
+name: CI Quality Check
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    markdown-lint:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
+            - name: Basic Markdown Validation
+              run: |
+                  echo "Validating markdown formatting..."
+                  # A simple check for now
+                  test -f README.md
+                  test -f SKILL.md
