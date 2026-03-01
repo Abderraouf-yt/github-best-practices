@@ -33,14 +33,21 @@ When deploying to major cloud providers (AWS, Azure, GCP):
 ## Workflow Optimization and Reliability
 
 - **Timeouts**: Always set `timeout-minutes` on jobs to prevent stalled tasks from consuming billing minutes.
-- **Caching**: Use `actions/cache` or native language caching (`setup-node` with `cache: 'npm'`) to drastically reduce run times.
-- **Matrix Builds**: Use `strategy: matrix` to test across multiple OSs and language versions efficiently.
+- **Caching (Tech-Stack Specific)**: Use `actions/cache` or native language caching (`setup-node` with `cache: 'npm'`, Python `pip` cache, Docker layer caching, or Rust cargo cache) to drastically reduce run times.
+- **Matrix Builds**: Use `strategy: matrix` to test across multiple OSs and language versions efficiently in parallel.
 - **Concurrency**: Use the `concurrency` block to cancel in-progress runs when new commits are pushed, saving compute resources.
   ```yaml
   concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
   ```
+
+## CRON (Scheduled Workflows)
+
+Automate recurring maintenance (security scans, stale issue cleanup, database reports) using `schedule` triggers.
+- **Always Include Manual Dispatch**: Combine `schedule:` with `workflow_dispatch:` so you can test the CRON job manually without waiting.
+- **Stagger Schedules**: Never schedule jobs at the top of the hour (`0 * * * *`). GitHub experiences peak load then; schedule at off-peak minutes (`17 * * * *`) for reliable execution.
+- **Timezone Awareness**: Remember that GitHub Actions cron syntax runs in UTC.
 
 ## Script Injection Prevention
 

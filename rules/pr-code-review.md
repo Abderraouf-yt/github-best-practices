@@ -11,13 +11,21 @@ An efficient PR lifecycle reduces bottlenecks and improves code quality.
 - Discuss and review code via the PR interface.
 - Once CI checks pass and approvals are met, merge and delete the branch.
 
-## Rule Enforcement via Rulesets
+## Rule Enforcement via Rulesets (2026 Standard)
 
-Enforce PR requirements using GitHub Rulesets on your `main` or production branches:
-- **Require a minimum number of reviews**: Typically 1 or 2 approvals required.
-- **Require status checks**: Crucial CI workflows (tests, linting, security scanning) must pass before merge is allowed.
+Do not rely on legacy Branch Protection rules. Enforce requirements using **GitHub Rulesets** on your `main` or production branches:
+- **Require a minimum number of reviews**: Typically 1 or 2 approvals required. Assign automatically via `CODEOWNERS`.
+- **Require status checks**: Crucial CI workflows (tests, CodeQL scanning, dependabot, etc.) must pass before merge is allowed. Block merges on failed checks.
 - **Require conversation resolution**: All review comments must be explicitly resolved.
 - **Dismiss stale reviews**: If new commits are pushed after an approval, automatically dismiss the prior approval to ensure the new code is reviewed.
+- **Enforce Signed Commits**: Mandate cryptographic signatures for supply chain security.
+
+## High-Velocity Merging (Merge Queues)
+
+For active repositories, do not merge PRs directly if multiple PRs are open.
+- **Enable Merge Queues**: In your Ruleset, enable "Require merge queue".
+- **Mechanism (FIFO Validation)**: This ensures PRs are tested against the *latest* base branch + preceding queued PRs via a temporary branch before the actual merge.
+- **Benefit**: Increases development velocity and prevents semantic merge conflicts and main-branch breakages that occur when outdated PRs are merged sequentially.
 
 ## CODEOWNERS Strategy
 
