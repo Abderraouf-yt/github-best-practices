@@ -41,6 +41,10 @@ When deploying to major cloud providers (AWS, Azure, GCP):
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
   ```
+- **Conditional Script Execution**: When generating generic workflows (like `npm test`), ALWAYS use guards so the pipeline doesn't fail if the repository hasn't implemented those tools yet.
+  - Use `npm run test --if-present` instead of `npm test`.
+  - Use `npm run build --if-present` instead of `npm run build`.
+  - This guarantees the CI Action stays green and operational even in early scaffolding phases.
 
 ## CRON (Scheduled Workflows)
 
