@@ -39,3 +39,20 @@ Keep the repository limited to build-essential files only.
   - Require linear history (block merge commits).
   - Require signed commits.
   - Require status checks to pass before merging.
+
+## Custom Roles (Organization)
+
+- Instead of granting blunt "Admin" vs "Write" permissions, utilize **Custom Organization Roles**.
+- Create granular roles (e.g., "Release Manager," "Security Auditor") to strictly adhere to the Principle of Least Privilege.
+
+## GitHub Projects & Issue Management
+
+- Ditch external trackers if possible. Use **GitHub Projects** (the modern V2 boards) to track issues, PRs, and custom ideas via Kanban boards, tables, and roadmaps.
+- Utilize issue sub-tasks and tasklists to break down massive epics directly in the UI.
+
+## GitHub Pages & Deployments
+
+When deploying static sites (React, Vue, Docusaurus, Next.js exports):
+- **Do not use the legacy `gh-pages` branch deployment**. 
+- ALWAYS use **GitHub Actions** for deployment. This allows your CI pipeline to build the static SSG assets natively and push them securely via GitHub's internal API.
+- Enforce HTTPS and configure Custom Domains through the repository settings.
